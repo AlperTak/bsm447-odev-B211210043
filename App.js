@@ -2,12 +2,15 @@ import { StatusBar } from 'expo-status-bar';
 import { Text } from 'react-native';
 import { DarkTheme, NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import AgentDetailScreen from './screens/AgentDetailScreen';
 import AgentsScreen from './screens/AgentsScreen';
 import SavedScreen from './screens/SavedScreen';
 
 const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
 
 const navTheme = {
   ...DarkTheme,
@@ -26,11 +29,8 @@ const tabIcon = (emoji) => ({ focused }) => (
   <Text style={{ fontSize: 20, opacity: focused ? 1 : 0.6 }}>{emoji}</Text>
 );
 
-export default function App() {
+function Tabs() {
   return (
-    <SafeAreaProvider>
-      <NavigationContainer theme={navTheme}>
-        <StatusBar style="light" />
         <Tab.Navigator
           screenOptions={{
             headerTitleAlign: 'left',
@@ -63,6 +63,32 @@ export default function App() {
             }}
           />
         </Tab.Navigator>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <NavigationContainer theme={navTheme}>
+        <StatusBar style="light" />
+        <Stack.Navigator>
+          <Stack.Screen
+            name="Sekmeler"
+            component={Tabs}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="AjanDetay"
+            component={AgentDetailScreen}
+            options={({ route }) => ({
+              title: route.params?.agent?.displayName ?? 'Ajan',
+              headerShadowVisible: false,
+              headerBackButtonDisplayMode: 'minimal',
+              headerTintColor: '#ff4655',
+              headerTitleStyle: { fontSize: 20, fontWeight: '800', color: '#ece8e1' },
+            })}
+          />
+        </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
   );

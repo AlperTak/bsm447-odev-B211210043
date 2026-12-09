@@ -13,7 +13,7 @@ import {
 const API_URL =
   'https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=tr-TR';
 
-export default function AgentsScreen() {
+export default function AgentsScreen({ navigation }) {
   const [agents, setAgents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -41,7 +41,11 @@ export default function AgentsScreen() {
   }, [loadAgents]);
 
   const renderItem = ({ item }) => (
-    <View style={styles.row}>
+    <TouchableOpacity
+      style={styles.row}
+      activeOpacity={0.7}
+      onPress={() => navigation.navigate('AjanDetay', { agent: item })}
+    >
       <Image
         source={{ uri: item.displayIcon }}
         style={styles.icon}
@@ -55,7 +59,7 @@ export default function AgentsScreen() {
           <Text style={styles.badgeText}>{item.role.displayName}</Text>
         </View>
       ) : null}
-    </View>
+    </TouchableOpacity>
   );
 
   // Tam liste (agents) korunur; ekranda yalnızca filtrelenmiş liste gösterilir.
