@@ -1,4 +1,12 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useSavedAgents } from '../SavedAgentsContext';
 
 // API açıklamalarındaki <debufffred>...</debufffred> gibi etiketleri temizler.
 // <br> ve <br/> satır sonuna çevrilir; etiket arasındaki metin ve mevcut satır sonları korunur.
@@ -14,6 +22,7 @@ function cleanDescription(text) {
 
 export default function AgentDetailScreen({ route }) {
   const agent = route.params?.agent;
+  const { isSaved, saveAgent, removeAgent } = useSavedAgents();
 
   if (!agent) {
     return (
@@ -24,6 +33,7 @@ export default function AgentDetailScreen({ route }) {
   }
 
   const abilities = (agent.abilities || []).filter((a) => a.displayName);
+  const saved = isSaved(agent.uuid);
 
   return (
     <ScrollView
@@ -42,6 +52,17 @@ export default function AgentDetailScreen({ route }) {
             <Text style={styles.badgeText}>{agent.role.displayName}</Text>
           </View>
         ) : null}
+        <TouchableOpacity
+          style={[styles.saveButton, saved && styles.saveButtonSaved]}
+          activeOpacity={0.8}
+          onPress={() =>
+            saved ? removeAgent(agent.uuid) : saveAgent(agent)
+          }
+        >
+          <Text style={[styles.saveText, saved && styles.saveTextSaved]}>
+            {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+          </Text>
+        </TouchableOpacity>
       </View>
 
       <Text style={styles.sectionTitle}>Yetenekler</Text>
@@ -114,6 +135,26 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 13,
     fontWeight: '700',
+  },
+  saveButton: {
+    backgroundColor: '#ff4655',
+    borderWidth: 1,
+    borderColor: '#ff4655',
+    borderRadius: 10,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    marginTop: 18,
+  },
+  saveButtonSaved: {
+    backgroundColor: 'transparent',
+  },
+  saveText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  saveTextSaved: {
+    color: '#ff4655',
   },
   sectionTitle: {
     color: '#ece8e1',

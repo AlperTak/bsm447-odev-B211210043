@@ -8,6 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AgentDetailScreen from './screens/AgentDetailScreen';
 import AgentsScreen from './screens/AgentsScreen';
 import SavedScreen from './screens/SavedScreen';
+import { SavedAgentsProvider } from './SavedAgentsContext';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -69,6 +70,7 @@ function Tabs() {
 export default function App() {
   return (
     <SafeAreaProvider>
+      <SavedAgentsProvider>
       <NavigationContainer theme={navTheme}>
         <StatusBar style="light" />
         <Stack.Navigator>
@@ -90,6 +92,7 @@ export default function App() {
           />
         </Stack.Navigator>
       </NavigationContainer>
+      </SavedAgentsProvider>
     </SafeAreaProvider>
   );
 }
