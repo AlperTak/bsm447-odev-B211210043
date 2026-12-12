@@ -8,7 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AgentDetailScreen from './screens/AgentDetailScreen';
 import AgentsScreen from './screens/AgentsScreen';
 import SavedScreen from './screens/SavedScreen';
-import { SavedAgentsProvider } from './SavedAgentsContext';
+import { SavedAgentsProvider, useSavedAgents } from './SavedAgentsContext';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -31,6 +31,8 @@ const tabIcon = (emoji) => ({ focused }) => (
 );
 
 function Tabs() {
+  const { savedAgents } = useSavedAgents();
+
   return (
         <Tab.Navigator
           screenOptions={{
@@ -61,6 +63,12 @@ function Tabs() {
               title: 'Kaydedilenler',
               headerTitle: 'Kaydedilenler',
               tabBarIcon: tabIcon('🔖'),
+              tabBarBadge:
+                savedAgents.length > 0 ? savedAgents.length : undefined,
+              tabBarBadgeStyle: {
+                backgroundColor: '#ff4655',
+                color: '#ffffff',
+              },
             }}
           />
         </Tab.Navigator>
