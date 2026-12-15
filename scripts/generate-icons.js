@@ -1,7 +1,4 @@
-// ValoG simge üretici - ek paket gerektirmez (yalnızca Node.js).
-// Çalıştırma:  node scripts/generate-icons.js
-// Çıktılar:    assets/icon.png, android-icon-foreground.png,
-//              android-icon-background.png, android-icon-monochrome.png, favicon.png
+
 
 const fs = require('fs');
 const path = require('path');
@@ -11,15 +8,15 @@ const NAVY = [0x0f, 0x19, 0x23];
 const RED = [0xff, 0x46, 0x55];
 const WHITE = [0xff, 0xff, 0xff];
 
-// ---- Logo geometrisi (merkez 0,0; birim ~ piksel) -------------------------
+
 const STROKE = 60;
 
-// Keskin köşeli, sekizgen G (sağ üstte açık uç, içeri uzanan çubuk)
+
 const G_PATH = [
   [170, -300], [-170, -300], [-300, -170], [-300, 170],
   [-170, 300], [170, 300], [300, 170], [300, 0], [88, 0],
 ];
-// V: G'nin çubuğu V'nin sağ koluna bağlanır
+
 const V_PATH = [[-165, -175], [0, 160], [165, -175]];
 
 function strokePolyline(pts, w) {
@@ -43,7 +40,7 @@ function strokePolyline(pts, w) {
       const n0 = [-d0[1], d0[0]];
       const n1 = [-d1[1], d1[0]];
       n = norm(n0[0] + n1[0], n0[1] + n1[1]);
-      len = h / (n[0] * n0[0] + n[1] * n0[1]); // keskin (miter) köşe
+      len = h / (n[0] * n0[0] + n[1] * n0[1]); 
     }
     left.push([p[0] + n[0] * len, p[1] + n[1] * len]);
     right.push([p[0] - n[0] * len, p[1] - n[1] * len]);
@@ -56,7 +53,7 @@ const SHAPES = [
   { poly: strokePolyline(V_PATH, STROKE), role: 'v' },
 ];
 
-// ---- Rasterleştirme (4x4 süper örnekleme) ---------------------------------
+
 const SS = 4;
 
 function renderMask(size, scale) {
@@ -92,7 +89,7 @@ function renderMask(size, scale) {
       }
     }
   }
-  // Süper örneklemeyi piksel kapsamına indir
+  
   const cov = new Float32Array(size * size);
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -107,7 +104,7 @@ function renderMask(size, scale) {
   return cov;
 }
 
-// ---- PNG yazıcı -----------------------------------------------------------
+
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
@@ -137,8 +134,8 @@ function encodePng(size, rgba) {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(size, 0);
   ihdr.writeUInt32BE(size, 4);
-  ihdr[8] = 8; // bit derinliği
-  ihdr[9] = 6; // RGBA
+  ihdr[8] = 8; 
+  ihdr[9] = 6; 
   const stride = size * 4;
   const raw = Buffer.alloc((stride + 1) * size);
   for (let y = 0; y < size; y++) {
@@ -153,8 +150,7 @@ function encodePng(size, rgba) {
   ]);
 }
 
-// ---- Çıktı üretimi --------------------------------------------------------
-// bg: dolgu rengi ya da null (saydam); fg: logo rengi ya da null (logo yok)
+
 function build(size, scale, bg, fg) {
   const cov = fg ? renderMask(size, scale) : null;
   const out = Buffer.alloc(size * size * 4);
@@ -186,8 +182,7 @@ function build(size, scale, bg, fg) {
 const assetsDir = path.join(__dirname, '..', 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });
 
-// Logo, 1024 px'te ~%64 genişlikte (iOS ana simge); Android adaptive için
-// güvenli alana (merkezdeki ~%66) sığacak şekilde biraz küçük.
+
 const FILES = [
   ['icon.png', () => build(1024, 1.0, NAVY, RED)],
   ['android-icon-foreground.png', () => build(1024, 0.85, null, RED)],

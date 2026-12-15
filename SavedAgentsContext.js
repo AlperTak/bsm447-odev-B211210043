@@ -13,18 +13,18 @@ const STORAGE_KEY = 'savedAgents';
 
 const SavedAgentsContext = createContext(null);
 
-// Kaydedilen ajanlar tek bir useState içinde tutulur; ekranlar bu context
-// üzerinden aynı state'e erişir. Ajanlar uuid ile ayırt edilir.
-// Liste AsyncStorage'a JSON olarak yazılır ve uygulama açılınca okunur.
-export function SavedAgentsProvider({ children }) {
+export function SavedAgentsProvider({ children }) 
+{
+
   const [savedAgents, setSavedAgents] = useState([]);
-  // Depodaki liste okunana kadar false kalır; bu sırada depoya yazılmaz.
+
   const [hydrated, setHydrated] = useState(false);
-  // Yazmalar sırayla çalışsın diye promise zinciri.
+
   const writeQueue = useRef(Promise.resolve());
 
-  // Açılışta kayıtları oku.
+
   useEffect(() => {
+    
     let cancelled = false;
 
     async function load() {
@@ -38,12 +38,12 @@ export function SavedAgentsProvider({ children }) {
               stored = parsed.filter((a) => a && a.uuid);
             }
           } catch (parseError) {
-            // Bozuk veri: boş liste ile devam edilir, sonraki kayıt üzerine yazar.
+            
             stored = [];
           }
         }
       } catch (readError) {
-        // Okuma başarısız: depodaki veri ezilmesin diye yazma kapalı kalır.
+        
         return;
       }
 
@@ -51,7 +51,7 @@ export function SavedAgentsProvider({ children }) {
         return;
       }
 
-      // Okuma sürerken eklenmiş ajan varsa kaybolmasın; uuid ile tekrar eklenmez.
+      
       setSavedAgents((current) => [
         ...stored,
         ...current.filter((c) => !stored.some((s) => s.uuid === c.uuid)),
@@ -65,7 +65,7 @@ export function SavedAgentsProvider({ children }) {
     };
   }, []);
 
-  // Liste her değiştiğinde (okuma bittikten sonra) son hâlini sakla.
+  
   useEffect(() => {
     if (!hydrated) {
       return;

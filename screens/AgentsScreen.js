@@ -61,8 +61,7 @@ export default function AgentsScreen({ navigation }) {
       ) : null}
     </TouchableOpacity>
   );
-
-  // Tam liste (agents) korunur; ekranda yalnızca filtrelenmiş liste gösterilir.
+  
   const query = search.trim().toLowerCase();
   const filteredAgents = query
     ? agents.filter((agent) =>

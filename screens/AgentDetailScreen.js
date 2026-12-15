@@ -8,8 +8,7 @@ import {
 } from 'react-native';
 import { useSavedAgents } from '../SavedAgentsContext';
 
-// API açıklamalarındaki <debufffred>...</debufffred> gibi etiketleri temizler.
-// <br> ve <br/> satır sonuna çevrilir; etiket arasındaki metin ve mevcut satır sonları korunur.
+
 function cleanDescription(text) {
   if (typeof text !== 'string' || !text) {
     return '';
